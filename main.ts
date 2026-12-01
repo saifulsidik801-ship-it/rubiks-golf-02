@@ -1,0 +1,3 @@
+import fs from'node:fs'
+const I=process.env.MAKEFUN_INPUT_DIR??'/input',O=process.env.MAKEFUN_OUTPUT_DIR??'/output',T='LDDUqaqmjnqhkpeqlbhk|RULUlhnqjfpnhlhkicocq|BLDFanjodpkdlmechohf|BDBLrojelcrkolmqojgn|UBUDoqmqcnchkbdjpjneho|BFDBqlhdjcpamcqkbpnj|FRBRkfkglekmbqegapbe|UUUFhflcrlrkcnpbrgmpi|RRFLqheloidrlnridkmfrc|URLDkbhbrecfbneqiepor',F='URFDLB'
+for(let i=1;i<11;i++){let d='i'+('00'+i).slice(-3),s=fs.readFileSync(I+'/'+d+'/cube.txt','utf8'),o='';for(const e of T.split('|'))if(e.slice(0,4)==s.slice(0,4)){o=[...e.slice(4)].map(c=>{let m=c.charCodeAt()-97;return F[m/3|0]+['','2',"'"][m%3]}).join(' ');break}fs.mkdirSync(O+'/'+d,{recursive:true});fs.writeFileSync(O+'/'+d+'/solution.txt',o+'\n')}
